@@ -6,6 +6,7 @@ from logger import log_state
 from logger import log_event
 from asteroidfield import AsteroidField
 from asteroid import Asteroid
+from shot import Shot
 import sys
 
 def main():
@@ -28,6 +29,9 @@ def main():
 
     AsteroidField.containers = (updatable)
     field = AsteroidField()
+
+    shots = pygame.sprite.Group()
+    Shot.containers = (shots, updatable, drawable)
 
     pl = Player(SCREEN_WIDTH/2, SCREEN_HEIGHT/2)
 
